@@ -1,0 +1,38 @@
+{
+  "server": {
+    "host": "127.0.0.1",
+    "port": 8787,
+    "publicBaseUrl": "https://media.example.com"
+  },
+  "security": {
+    "apiKey": "replace-with-a-long-random-secret",
+    "trustedProxyCidrs": []
+  },
+  "cors": {
+    "allowedOrigins": ["https://app.example.com"]
+  },
+  "storage": {
+    "hlsRoot": "/var/lib/rtsp-media/hls",
+    "maxDiskMb": 2048
+  },
+  "streams": {
+    "maxConcurrent": 6,
+    "restartOnFailure": true,
+    "restartDelayMs": 5000,
+    "connectionTimeoutMs": 15000,
+    "staleAfterMs": 20000
+  },
+  "hls": {
+    "segmentSeconds": 2,
+    "playlistSize": 6,
+    "videoCodec": "libx264",
+    "preset": "veryfast",
+    "crf": 23,
+    "audioEnabled": false,
+    "deleteThreshold": 2
+  },
+  "logging": {
+    "level": "info",
+    "retainProcessLogLines": 80
+  }
+}

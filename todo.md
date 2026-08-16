@@ -1,0 +1,28 @@
+# Project TODO
+
+- [x] Document the RTSP-to-HLS deployment architecture and its operational requirements.
+- [x] Define database tables for cameras, stream sessions, usage analytics, subscriptions, and platform activity.
+- [x] Add database migrations for all new persistent models.
+- [x] Implement authenticated per-user camera creation, editing, deletion, and retrieval.
+- [x] Implement strict camera ownership checks and administrator-only platform access.
+- [x] Create a backend stream-process manager with lifecycle tracking, health monitoring, and error handling.
+- [x] Expose HLS manifests and segments to the in-browser player through backend routes.
+- [x] Implement real-time stream status updates using exactly: idle, connecting, live, error.
+- [x] Build the premium camera dashboard with individual Start and Stop controls and HLS live-preview players.
+- [x] Add recording and snapshot placeholder actions with the exact toast label coming soon.
+- [ ] Build subscription selection and management with analytics-based usage indicators.
+- [x] Build an administrator workspace for users, subscriptions, cameras, and platform activity.
+- [x] Add user-facing validation, empty states, error states, loading states, and responsive accessibility refinements.
+- [x] Write and run Vitest coverage for validation, ownership, entitlement rules, and stream-state transitions.
+- [x] Verify the app in the browser, review console and server logs, and address discovered defects.
+- [x] Save a final project checkpoint and provide deployment instructions for the media service.
+- [x] Create configurable media-server files for runtime limits, HLS behavior, authentication, and operational logging.
+- [x] Document protected media-server deployment, system service management, storage, and recovery procedures.
+- [x] Add a media-server recovery playbook for health checks, logs, config changes, restarts, reboot verification, and HLS storage recovery.
+- [x] Surface an explicit media-service-unavailable state while retaining the start and status workflow.
+- [ ] Verify the secured dedicated media-service connection after the server is provisioned and configured.
+- [ ] Configure Stripe product and price identifiers, claim the Stripe sandbox, and enable checkout-based plan selection.
+- [x] Document the one-second status synchronization behavior used by the application before the dedicated media service is provisioned.
+- [x] Add client-side RTSP validation, inline form feedback, and stronger dialog accessibility semantics.
+- [x] Add procedure-level regression coverage for ownership-scoped camera actions and unavailable-media stream failure.
+- [ ] Perform authenticated browser verification of camera CRUD and start/stop behavior after a camera source is available.

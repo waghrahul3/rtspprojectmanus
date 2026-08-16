@@ -1,0 +1,24 @@
+[Unit]
+Description=RTSP Media Server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=rtspmedia
+Group=rtspmedia
+WorkingDirectory=/opt/rtsp-media
+Environment=NODE_ENV=production
+Environment=RTSP_MEDIA_CONFIG=/etc/rtsp-media/config.json
+ExecStart=/usr/bin/node /opt/rtsp-media/src/index.mjs
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/rtsp-media
+ProtectHome=true
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target
