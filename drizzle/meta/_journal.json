@@ -15,6 +15,41 @@
       "when": 1786860224524,
       "tag": "0001_next_groot",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1786880722539,
+      "tag": "0002_crazy_mordo",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "5",
+      "when": 1786882256717,
+      "tag": "0003_lowly_silver_centurion",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "5",
+      "when": 1786895930271,
+      "tag": "0004_perpetual_millenium_guard",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "5",
+      "when": 1786897771386,
+      "tag": "0005_unusual_psynapse",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "5",
+      "when": 1786904092764,
+      "tag": "0006_slippery_invisible_woman",
+      "breakpoints": true
     }
   ]
 }

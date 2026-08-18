@@ -1,0 +1,7 @@
+# Stripe test-sandbox activation
+
+The project now has three monthly test prices configured in Stripe for **Starter** ($12), **Studio** ($29), and **Scale** ($79). Their identifiers live only in project environment variables, alongside the server-side Stripe key and built-in webhook secret. The application creates customer-scoped subscription Checkout Sessions, opens Stripe Checkout in a new tab, and presents a customer-portal action once Stripe reports an active subscription.
+
+Before publishing the application, add a Stripe Dashboard webhook endpoint at `https://YOUR_DOMAIN/api/stripe/webhook`. Subscribe to `checkout.session.completed`, `customer.subscription.created`, `customer.subscription.updated`, and `customer.subscription.deleted`. Use the signing secret Stripe provides for that endpoint in `STRIPE_WEBHOOK_SECRET`; the server verifies every incoming signature before processing it. Test events whose IDs begin with `evt_test_` return `{ "verified": true }` as required by the sandbox verifier.
+
+For an end-to-end sandbox test, authenticate in the application, select a non-current plan on the Subscription screen, and complete Stripe Checkout using `4242 4242 4242 4242` with any future expiration and CVC. The webhook will attach the Stripe customer ID and subscription ID to the user and synchronize the plan entitlement. No payment credentials, raw webhook payloads, or Stripe API keys are stored in the database.

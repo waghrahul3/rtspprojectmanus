@@ -1,0 +1,1 @@
+ALTER TABLE `platformActivity` MODIFY COLUMN `entityId` varchar(255);

@@ -20,8 +20,9 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar";
 import { startLogin } from "@/const";
+import { OrganizationSignInPanel } from "@/components/OrganizationSignInPanel";
 import { useIsMobile } from "@/hooks/useMobile";
-import { CreditCard, LayoutDashboard, LogOut, PanelLeft, RadioTower, ShieldCheck } from "lucide-react";
+import { Building2, CreditCard, LayoutDashboard, LogOut, PanelLeft, RadioTower, ShieldCheck } from "lucide-react";
 import { CSSProperties, useEffect, useRef, useState } from "react";
 import { useLocation } from "wouter";
 import { DashboardLayoutSkeleton } from './DashboardLayoutSkeleton';
@@ -52,27 +53,7 @@ export default function DashboardLayout({
   }
 
   if (!user) {
-    return (
-      <div className="flex items-center justify-center min-h-screen">
-        <div className="flex flex-col items-center gap-8 p-8 max-w-md w-full">
-          <div className="flex flex-col items-center gap-6">
-            <h1 className="text-2xl font-semibold tracking-tight text-center">
-              Sign in to continue
-            </h1>
-            <p className="text-sm text-muted-foreground text-center max-w-sm">
-              Access to this dashboard requires authentication. Continue to launch the login flow.
-            </p>
-          </div>
-          <Button
-            onClick={() => startLogin()}
-            size="lg"
-            className="w-full shadow-lg hover:shadow-xl transition-all"
-          >
-            Sign in
-          </Button>
-        </div>
-      </div>
-    );
+    return <OrganizationSignInPanel />;
   }
 
   return (
@@ -107,6 +88,7 @@ function DashboardLayoutContent({
   const sidebarRef = useRef<HTMLDivElement>(null);
   const menuItems = [
     { icon: LayoutDashboard, label: "Cameras", path: "/" },
+    { icon: Building2, label: "Organizations", path: "/organizations" },
     { icon: CreditCard, label: "Subscription", path: "/subscription" },
     ...(user?.role === "admin" ? [{ icon: ShieldCheck, label: "Admin", path: "/admin" }] : []),
   ];

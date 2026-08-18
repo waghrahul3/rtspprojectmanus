@@ -1,19 +1,28 @@
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/NotFound";
-import { Route, Switch } from "wouter";
+import { Route, Switch, useLocation } from "wouter";
 import DashboardLayout from "./components/DashboardLayout";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Admin from "./pages/Admin";
+import EmbedPlayer from "./pages/EmbedPlayer";
 import Home from "./pages/Home";
+import Organizations from "./pages/Organizations";
+import OrganizationSignIn from "./pages/OrganizationSignIn";
 import Subscription from "./pages/Subscription";
 
 function Router() {
+  const [location] = useLocation();
+  const embedMatch = location.match(/^\/embed\/(\d+)$/);
+  if (embedMatch) return <EmbedPlayer cameraId={Number(embedMatch[1])} />;
+
   // make sure to consider if you need authentication for certain routes
   return (
     <Switch>
+      <Route path={"/sign-in"} component={OrganizationSignIn} />
       <Route path={"/"} component={Home} />
+      <Route path={"/organizations"} component={OrganizationsRoute} />
       <Route path={"/subscription"} component={SubscriptionRoute} />
       <Route path={"/admin"} component={AdminRoute} />
       <Route path={"/404"} component={NotFound} />
@@ -25,6 +34,10 @@ function Router() {
 
 function SubscriptionRoute() {
   return <DashboardLayout><Subscription /></DashboardLayout>;
+}
+
+function OrganizationsRoute() {
+  return <DashboardLayout><Organizations /></DashboardLayout>;
 }
 
 function AdminRoute() {
