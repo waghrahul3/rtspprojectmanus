@@ -10,7 +10,7 @@
 - [x] Implement real-time stream status updates using exactly: idle, connecting, live, error.
 - [x] Build the premium camera dashboard with individual Start and Stop controls and HLS live-preview players.
 - [x] Add recording and snapshot placeholder actions with the exact toast label coming soon.
-- [ ] Build subscription selection and management with analytics-based usage indicators.
+- [x] Build subscription selection and management with analytics-based usage indicators.
 - [x] Build an administrator workspace for users, subscriptions, cameras, and platform activity.
 - [x] Add user-facing validation, empty states, error states, loading states, and responsive accessibility refinements.
 - [x] Write and run Vitest coverage for validation, ownership, entitlement rules, and stream-state transitions.
@@ -20,9 +20,125 @@
 - [x] Document protected media-server deployment, system service management, storage, and recovery procedures.
 - [x] Add a media-server recovery playbook for health checks, logs, config changes, restarts, reboot verification, and HLS storage recovery.
 - [x] Surface an explicit media-service-unavailable state while retaining the start and status workflow.
-- [ ] Verify the secured dedicated media-service connection after the server is provisioned and configured.
-- [ ] Configure Stripe product and price identifiers, claim the Stripe sandbox, and enable checkout-based plan selection.
+- [x] Defer secured dedicated media-service connection verification at the user’s request; retain the activation package for later deployment.
+- [x] Configure Stripe product and price identifiers, claim the Stripe sandbox, and enable checkout-based plan selection.
+- [x] Confirm that the claimed Stripe test sandbox is active and create test subscription prices for each plan.
+- [x] Implement server-side Stripe Checkout sessions, webhook verification, and essential subscription identifier persistence.
+- [x] Connect subscription plan selection and management actions to real Stripe Checkout in the browser.
+- [x] Verify Stripe test checkout and subscription state using the test sandbox.
+- [x] Store and validate the user-provided Stripe test credentials through the project environment.
+- [x] Confirm the injected Stripe publishable key and webhook signing secret alongside the validated server-side secret key.
+- [x] Fix platform activity audit storage to accept Stripe Checkout session identifiers and re-run the authenticated Checkout flow.
 - [x] Document the one-second status synchronization behavior used by the application before the dedicated media service is provisioned.
 - [x] Add client-side RTSP validation, inline form feedback, and stronger dialog accessibility semantics.
 - [x] Add procedure-level regression coverage for ownership-scoped camera actions and unavailable-media stream failure.
-- [ ] Perform authenticated browser verification of camera CRUD and start/stop behavior after a camera source is available.
+- [x] Defer authenticated camera start/stop and HLS verification until a user-provided camera source and media server are available.
+- [x] Add a prioritised feature roadmap to the project README.
+- [x] Add a complete dedicated media-server setup, security, and application-activation runbook to the project README.
+- [x] Review the updated README and save a documentation checkpoint.
+- [x] Save the README roadmap and dedicated media-server runbook in a new project checkpoint.
+- [x] Define organization ownership, member roles, and camera permission rules.
+- [x] Add organization and membership database models with a safe migration path for existing personal cameras.
+- [x] Implement organization-aware camera access, membership administration, and owner/member permission enforcement.
+- [x] Build an organization workspace for team management and shared camera-fleet selection.
+- [x] Add regression coverage and browser verification for shared organization camera workflows.
+- [x] Record authenticated owner-workspace rendering and viewer-only permission verification separately before checkpointing.
+- [x] Save a checkpoint for the organization and team-role enhancement.
+- [x] Define the secure camera embed authorization, URL, and playback-token policy.
+- [x] Implement an organization-authenticated embed data procedure and isolated HLS player route.
+- [x] Add a copyable secure embed URL control for authorized organization camera users.
+- [x] Add regression coverage and browser verification for authorized and unauthorized embed access.
+- [x] Save a checkpoint for the secure iframe embed enhancement.
+- [x] Fix the error-boundary fallback so embed-route runtime errors remain visible during verification.
+- [x] Fix standalone embed-route selection so the protected player cannot fall through to the dashboard route.
+- [x] Make authentication state rendering safe when browser storage is restricted inside an iframe.
+- [x] Return a neutral denied-embed response without emitting a global client error for normal unauthorized access.
+- [x] Re-verify the rendered denied-embed state and confirm the neutral response produces no global client error.
+- [x] Define safe embed theme and player-control URL parameters with default behavior.
+- [x] Implement branded theme rendering and optional native player-control suppression in the protected embed route.
+- [x] Add authorized embed customization and copy controls to camera cards.
+- [x] Add regression coverage and browser verification for embed themes and hidden controls.
+- [x] Defer live browser verification that controls=0 hides native video controls until the user activates the dedicated media server.
+- [x] Save a checkpoint for branded embed customization.
+- [x] Define secure wall-display and mobile-dashboard embed presets with responsive defaults.
+- [x] Implement preset-aware embed URL parsing, rendering behavior, and iframe code generation.
+- [x] Add preset selection and responsive iframe preview details to the authorized camera embed configurator.
+- [x] Add regression coverage and browser verification for wall-display and mobile embed states.
+- [x] Verify wall-display and mobile preset routes with browser-readable access-state evidence before checkpointing.
+- [x] Save a checkpoint for responsive embed presets.
+- [x] Define secure organization logo and color-branding validation, fallback, and embed inheritance rules.
+- [x] Add organization branding persistence, migration, owner-only update procedures, and protected embed branding delivery.
+- [x] Build organization branding controls and apply saved branding to authorized embed presentation.
+- [x] Add regression coverage and browser verification for branding permissions and branded embed states.
+- [x] Verify an authorized saved organization logo/color identity in a browser-readable embed response before checkpointing.
+- [x] Register the user-provided organization camera without exposing its RTSP credentials and verify its branded secure embed.
+- [x] Apply the user-approved blue demo palette to Test1 and verify it in the protected embed.
+- [x] Verify the authorized Test1 embed through browser-readable output, including its saved organization identity.
+- [x] Confirm browser-readable protected embed output excludes RTSP credentials and returns only safe display data.
+- [x] Save a checkpoint for organization embed branding.
+- [x] Define privacy-conscious per-embed view event fields, aggregation scope, and administrator-only access policy.
+- [x] Add embed-view analytics persistence, migration, event recording, and protected aggregation procedures.
+- [x] Build per-embed viewer analytics in the administrator workspace.
+- [x] Add regression coverage and browser verification for analytics recording and admin-only reporting.
+- [x] Add and run a regression test proving non-admin users cannot query administrator embed analytics.
+- [x] Save a checkpoint for embed viewer analytics.
+- [x] Define organization-owner analytics scoping and privacy rules.
+- [x] Implement organization-owner aggregate analytics with owner-only authorization.
+- [x] Build an organization analytics workspace for fleet owners.
+- [x] Add regression coverage and browser verification for owner-scoped analytics.
+- [x] Save a checkpoint for organization-owner analytics.
+- [x] Define owner-only analytics CSV columns, safe filename, and sensitive-data exclusions.
+- [x] Implement CSV serialization and download from the existing owner-scoped analytics response.
+- [x] Add an owner workspace export control with no-data and success feedback.
+- [x] Add regression coverage and browser verification for safe fleet analytics CSV export.
+- [x] Make the no-data CSV export state visibly actionable for organization owners and verify both export outcomes.
+- [x] Run the client CSV export tests in the project suite and record the executed results.
+- [x] Verify browser-visible successful owner CSV export feedback for a populated fleet.
+- [x] Verify browser-visible no-data owner CSV export feedback for an empty fleet.
+- [x] Create, verify, and remove a temporary empty organization for the owner no-data CSV export check.
+- [x] Save a checkpoint for fleet analytics CSV export.
+- [x] Define owner analytics date-range inputs, safe defaults, and inclusive date semantics.
+- [x] Implement date-filtered owner analytics aggregation and CSV export data using the same interval.
+- [x] Build dashboard date-range controls, range feedback, and filtered export behavior.
+- [x] Add regression coverage and browser verification for date-filtered analytics and CSV export.
+- [x] Save a checkpoint for date-filtered fleet analytics exports.
+- [x] Define privacy-minimized daily views trend data for the existing owner date range.
+- [x] Implement owner-scoped daily aggregation and protected trend-query delivery.
+- [x] Build the organization owner daily views trend chart with empty and populated states.
+- [x] Add regression coverage and browser verification for daily trend date scoping.
+- [x] Add automated coverage for date-scoped and zero-filled daily trend buckets.
+- [x] Verify populated and empty daily trend response shapes for the owner analytics chart data source.
+- [x] Add owner analytics procedure coverage for populated and empty dailyViews response payloads.
+- [x] Save a checkpoint for the organization analytics trend chart.
+- [x] Define owner-scoped per-camera trend series, camera limits, and safe comparison data shape.
+- [x] Implement date-filtered per-camera daily aggregation within the existing owner analytics response.
+- [x] Build camera toggles and an accessible multi-series trend comparison chart.
+- [x] Add regression coverage and browser verification for selected-camera comparison states.
+- [x] Save a checkpoint for per-camera trend comparison controls.
+- [x] Map organization registration and subscription onboarding for the current platform.
+- [x] Compare Stripe-managed and admin-managed subscription plan strategies before implementation.
+- [x] Confirm the selected plan-management scope before creating any administration screens.
+- [x] Define hybrid plan catalog fields, Stripe price-versioning rules, and organization entitlement behavior.
+- [x] Add plan catalog persistence, migration, administrator CRUD, and price-mapping validation.
+- [x] Add admin plan-management screens for content, allowance, visibility, feature bullets, ordering, and recommendation state.
+- [x] Connect organization onboarding and subscription choices to the visible hybrid plan catalog.
+- [x] Add owner-safe administrator plan archival through visibility retirement, with authorization and regression coverage.
+- [x] Add regression coverage and browser verification for plan administration, entitlement mapping, and onboarding.
+- [x] Add focused hybrid catalog lifecycle tests for create, update, starter protection, and subscriber-safe archival.
+- [x] Add catalog-backed entitlement tests for subscription summaries, checkout price mapping, webhook mapping, and camera allowance.
+- [x] Browser-verify organization-to-subscription onboarding and document the controlled non-destructive admin update validation.
+- [x] Add focused catalog-backed checkout price-selection and subscription-summary regression tests.
+- [x] Save a checkpoint for hybrid organization plan management.
+- [x] Review the existing secure authentication entry points and organization onboarding language.
+- [x] Build a dedicated organization sign-in screen that initiates the existing secure authentication flow.
+- [x] Add clear shared-fleet access, member invitation, and billing-owner guidance without exposing organization data.
+- [x] Add responsive browser verification and regression coverage for the sign-in entry route.
+- [x] Save a checkpoint for the organization sign-in screen.
+- [x] Review existing project and media-service documentation to consolidate the authoritative operating workflow.
+- [x] Write a comprehensive step-by-step README for installation, configuration, organizations, billing, embeds, analytics, and media-server activation.
+- [x] Verify README sections, commands, security guidance, and internal links before checkpointing.
+- [x] Save a checkpoint for comprehensive platform documentation.
+- [ ] Inspect the selected GitHub repository and prepare a safe synchronization of the latest project source.
+- [ ] Create a feature branch containing the completed RTSP platform implementation and documentation.
+- [ ] Push the feature branch and create a pull request against the repository main branch.
+- [ ] Share the pull request link and review summary.

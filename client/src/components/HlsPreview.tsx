@@ -2,7 +2,7 @@ import Hls from "hls.js";
 import { Aperture, LoaderCircle, MonitorPlay } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
-export function HlsPreview({ manifestUrl, status, name }: { manifestUrl: string | null; status: "idle" | "connecting" | "live" | "error"; name: string }) {
+export function HlsPreview({ manifestUrl, status, name, showControls = true }: { manifestUrl: string | null; status: "idle" | "connecting" | "live" | "error"; name: string; showControls?: boolean }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [playbackError, setPlaybackError] = useState(false);
 
@@ -28,7 +28,7 @@ export function HlsPreview({ manifestUrl, status, name }: { manifestUrl: string 
   }, [manifestUrl]);
 
   if (status === "live" && manifestUrl && !playbackError) {
-    return <video ref={videoRef} className="h-full w-full object-cover" autoPlay muted playsInline controls aria-label={`Live preview for ${name}`} />;
+    return <video ref={videoRef} className="h-full w-full object-cover" autoPlay muted playsInline controls={showControls} controlsList={showControls ? undefined : "nodownload noremoteplayback"} disablePictureInPicture={!showControls} aria-label={`Live preview for ${name}`} />;
   }
 
   return (
